@@ -1,5 +1,6 @@
 mod scriptgen;
 mod spadgen;
+mod utils;
 
 use tracing::{error, info, Level};
 use tracing_subscriber::FmtSubscriber;
