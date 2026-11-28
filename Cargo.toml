@@ -1,5 +1,5 @@
 [package]
-name = "SatIngestor"
+name = "RSATTools"
 version = "0.1.0"
 edition = "2024"
 authors = ["Sebastiano Baldocchi Byrne"]
@@ -7,14 +7,14 @@ authors = ["Sebastiano Baldocchi Byrne"]
 [dependencies]
 chrono = "0.4"
 nalgebra = "0.35.0"
-flate2 = "1.1.9"
+flate2 = "1.1.11"
 tracing = "0.1.44"
 ratatui = "0.30.2"
 crossterm = "0.29.0"
 indicatif = "0.18.6"
 tracing-indicatif = "0.3.14"
-inquire = "0.9.4"
+inquire = "0.9.5"
 pico-args = "0.5.0"
-glam = "0.33.3"
+glam = "0.34.3"
 tracing-subscriber = "0.3.23"
-sqlite = "0.37.3"
+sqlite = "0.37.4"

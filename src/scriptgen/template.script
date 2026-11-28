@@ -1,0 +1,360 @@
+%General Mission Analysis Tool(GMAT) Script
+%Created: 2026-09-14 18:17:02
+
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft RUBI;
+RUBI.DateFormat = TAIModJulian;
+RUBI.Epoch = '31777';
+RUBI.CoordinateSystem = EarthMJ2000Eq;
+RUBI.DisplayStateType = Keplerian;
+RUBI.SMA = {{SMA}};
+RUBI.ECC = {{ECC}};
+RUBI.INC = {{INC}};
+RUBI.RAAN = 0;
+RUBI.AOP = 270;
+RUBI.TA = 0;
+RUBI.DryMass = 1.3;
+RUBI.Cd = 1.07;
+RUBI.Cr = 1.8;
+RUBI.DragArea = 9;
+RUBI.SRPArea = 1.5;
+RUBI.SPADDragScaleFactor = 1;
+RUBI.SPADSRPScaleFactor = 1;
+RUBI.AtmosDensityScaleFactor = 1;
+RUBI.ExtendedMassPropertiesModel = 'None';
+RUBI.NAIFId = -10000001;
+RUBI.NAIFIdReferenceFrame = -9000001;
+RUBI.OrbitColor = Red;
+RUBI.TargetColor = Teal;
+RUBI.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+RUBI.CdSigma = 1e+70;
+RUBI.CrSigma = 1e+70;
+RUBI.Id = 'SatId';
+RUBI.Attitude = CoordinateSystemFixed;
+RUBI.SPADSRPInterpolationMethod = Bilinear;
+RUBI.SPADSRPScaleFactorSigma = 1e+70;
+RUBI.SPADDragInterpolationMethod = Bilinear;
+RUBI.SPADDragScaleFactorSigma = 1e+70;
+RUBI.AtmosDensityScaleFactorSigma = 1e+70;
+RUBI.ModelFile = 'aura.3ds';
+RUBI.ModelOffsetX = 0;
+RUBI.ModelOffsetY = 0;
+RUBI.ModelOffsetZ = 0;
+RUBI.ModelRotationX = 0;
+RUBI.ModelRotationY = 0;
+RUBI.ModelRotationZ = 0;
+RUBI.ModelScale = 1;
+RUBI.AttitudeDisplayStateType = 'Quaternion';
+RUBI.AttitudeRateDisplayStateType = 'AngularVelocity';
+RUBI.AttitudeCoordinateSystem = EarthMJ2000Eq;
+RUBI.EulerAngleSequence = '321';
+
+%----------------------------------------
+%---------- GroundStations
+%----------------------------------------
+
+Create GroundStation Sapphire;
+Sapphire.OrbitColor = Thistle;
+Sapphire.TargetColor = [0 255 0];
+Sapphire.CentralBody = Earth;
+Sapphire.StateType = Spherical;
+Sapphire.HorizonReference = Ellipsoid;
+Sapphire.Location1 = -37.6812;
+Sapphire.Location2 = 145.0635;
+Sapphire.Location3 = 0;
+Sapphire.Id = 'StationId';
+Sapphire.IonosphereModel = 'None';
+Sapphire.TroposphereModel = 'None';
+Sapphire.DataSource = 'Constant';
+Sapphire.Temperature = 295.1;
+Sapphire.Pressure = 1013.5;
+Sapphire.Humidity = 55;
+Sapphire.MinimumElevationAngle = 7;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%----------------------------------------
+%---------- ForceModels
+%----------------------------------------
+
+Create ForceModel Propagator_ForceModel;
+Propagator_ForceModel.CentralBody = Earth;
+Propagator_ForceModel.PrimaryBodies = {Earth};
+Propagator_ForceModel.SRP = Off;
+Propagator_ForceModel.RelativisticCorrection = Off;
+Propagator_ForceModel.ErrorControl = RSSStep;
+Propagator_ForceModel.GravityField.Earth.Degree = 4;
+Propagator_ForceModel.GravityField.Earth.Order = 4;
+Propagator_ForceModel.GravityField.Earth.StmLimit = 100;
+Propagator_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+Propagator_ForceModel.GravityField.Earth.TideModel = 'None';
+Propagator_ForceModel.Drag.AtmosphereModel = MSISE90;
+Propagator_ForceModel.Drag.HistoricWeatherSource = 'CSSISpaceWeatherFile';
+Propagator_ForceModel.Drag.PredictedWeatherSource = 'SchattenFile';
+Propagator_ForceModel.Drag.CSSISpaceWeatherFile = 'SpaceWeather-All-v1.2.txt';
+Propagator_ForceModel.Drag.SchattenFile = 'SchattenPredict.txt';
+Propagator_ForceModel.Drag.F107 = 150;
+Propagator_ForceModel.Drag.F107A = 150;
+Propagator_ForceModel.Drag.MagneticIndex = 3;
+Propagator_ForceModel.Drag.SchattenErrorModel = 'Nominal';
+Propagator_ForceModel.Drag.SchattenTimingModel = 'NominalCycle';
+Propagator_ForceModel.Drag.DragModel = 'Spherical';
+
+%----------------------------------------
+%---------- Propagators
+%----------------------------------------
+
+Create Propagator Propagator;
+Propagator.FM = Propagator_ForceModel;
+Propagator.Type = PrinceDormand78;
+Propagator.InitialStepSize = 60;
+Propagator.Accuracy = 9.999999999999999e-12;
+Propagator.MinStep = 0;
+Propagator.MaxStep = 2700;
+Propagator.MaxStepAttempts = 50;
+Propagator.StopIfAccuracyIsViolated = true;
+
+%----------------------------------------
+%---------- EventLocators
+%----------------------------------------
+
+Create ContactLocator RUBISapphire_Contact;
+RUBISapphire_Contact.Target = RUBI;
+RUBISapphire_Contact.Filename = 'C:\Users\mrcat\Documents\Uni\Rubi\generated\contacts\Report_RUBISapphire_Contact_{{CASE}}.txt';
+RUBISapphire_Contact.InputEpochFormat = 'TAIModJulian';
+RUBISapphire_Contact.InitialEpoch = '21545';
+RUBISapphire_Contact.StepSize = 10;
+RUBISapphire_Contact.FinalEpoch = '21545.138';
+RUBISapphire_Contact.UseLightTimeDelay = true;
+RUBISapphire_Contact.UseStellarAberration = true;
+RUBISapphire_Contact.WriteReport = true;
+RUBISapphire_Contact.RunMode = Automatic;
+RUBISapphire_Contact.UseEntireInterval = true;
+RUBISapphire_Contact.Observers = {Sapphire};
+RUBISapphire_Contact.LightTimeDirection = Transmit;
+RUBISapphire_Contact.LeftJustified = false;
+RUBISapphire_Contact.ReportPrecision = 6;
+RUBISapphire_Contact.ReportFormat = 'Legacy';
+RUBISapphire_Contact.IntervalStepSize = 0;
+RUBISapphire_Contact.ReportTimeFormat = 'UTCGregorian';
+
+Create EclipseLocator RUBI_Eclipses;
+RUBI_Eclipses.Spacecraft = RUBI;
+RUBI_Eclipses.Filename = 'C:\Users\mrcat\Documents\Uni\Rubi\generated\eclipses\Report_RUBi_Eclipses_{{CASE}}.txt';
+RUBI_Eclipses.OccultingBodies = {Earth, Luna};
+RUBI_Eclipses.InputEpochFormat = 'TAIModJulian';
+RUBI_Eclipses.InitialEpoch = '21545';
+RUBI_Eclipses.StepSize = 10;
+RUBI_Eclipses.FinalEpoch = '21545.138';
+RUBI_Eclipses.UseLightTimeDelay = true;
+RUBI_Eclipses.UseStellarAberration = true;
+RUBI_Eclipses.WriteReport = true;
+RUBI_Eclipses.RunMode = Automatic;
+RUBI_Eclipses.UseEntireInterval = true;
+RUBI_Eclipses.EclipseTypes = {'Umbra', 'Penumbra', 'Antumbra'};
+
+%----------------------------------------
+%---------- Subscribers
+%----------------------------------------
+
+Create OpenFramesInterface OrbitView;
+OrbitView.SolverIterations = Current;
+OrbitView.UpperLeft = [ 0.3723529411764706 0 ];
+OrbitView.Size = [ 0.5888235294117647 0.579064587973274 ];
+OrbitView.RelativeZOrder = 28;
+OrbitView.Maximized = false;
+OrbitView.Add = {RUBI, Sapphire, Earth, Luna};
+OrbitView.View = {OrbitView_View, Sapphire_View};
+OrbitView.CoordinateSystem = EarthMJ2000Eq;
+OrbitView.DrawObject = [ true false true true ];
+OrbitView.DrawTrajectory = [ true false true true ];
+OrbitView.DrawAxes = [ false false false false ];
+OrbitView.DrawXYPlane = [ false false false false ];
+OrbitView.DrawLabel = [ true true true true ];
+OrbitView.DrawUsePropLabel = [ false false false false ];
+OrbitView.DrawCenterPoint = [ true true true false ];
+OrbitView.DrawEndPoints = [ true false true false ];
+OrbitView.DrawVelocity = [ false false false false ];
+OrbitView.DrawGrid = [ false false false false ];
+OrbitView.DrawLineWidth = [ 2 2 2 2 ];
+OrbitView.DrawMarkerSize = [ 10 10 10 10 ];
+OrbitView.DrawFontSize = [ 20 20 20 20 ];
+OrbitView.Axes = On;
+OrbitView.AxesLength = 12756.2726;
+OrbitView.AxesLabels = On;
+OrbitView.FrameLabel = Off;
+OrbitView.XYPlane = On;
+OrbitView.EclipticPlane = Off;
+OrbitView.EnableStars = On;
+OrbitView.StarCatalog = 'inp_StarsHYGv3.txt';
+OrbitView.StarCount = 40000;
+OrbitView.MinStarMag = -2;
+OrbitView.MaxStarMag = 6;
+OrbitView.MinStarPixels = 1;
+OrbitView.MaxStarPixels = 10;
+OrbitView.MinStarDimRatio = 0.5;
+OrbitView.ShowPlot = true;
+OrbitView.ShowToolbar = true;
+OrbitView.SolverIterLastN = 1;
+OrbitView.ShowVR = false;
+OrbitView.PlaybackTimeScale = 3600;
+OrbitView.MultisampleAntiAliasing = On;
+OrbitView.MSAASamples = 2;
+OrbitView.DrawFontPosition = {'Top-Right', 'Top-Right', 'Top-Right', 'Top-Right'};
+
+Create GroundTrack GroundTrack;
+GroundTrack.SolverIterations = Current;
+GroundTrack.UpperLeft = [ 0.01647058823529412 0.00779510022271715 ];
+GroundTrack.Size = [ 0.5 0.4498886414253898 ];
+GroundTrack.RelativeZOrder = 46;
+GroundTrack.Maximized = false;
+GroundTrack.CentralBody = Earth;
+GroundTrack.Add = {RUBI, Sapphire};
+GroundTrack.DataCollectFrequency = 1;
+GroundTrack.UpdatePlotFrequency = 50;
+GroundTrack.NumPointsToRedraw = 0;
+GroundTrack.MaxPlotPoints = 20000;
+GroundTrack.ShowPlot = true;
+
+Create ReportFile RUBI_Report;
+RUBI_Report.SolverIterations = Current;
+RUBI_Report.UpperLeft = [ 0 0 ];
+RUBI_Report.Size = [ 0 0 ];
+RUBI_Report.RelativeZOrder = 0;
+RUBI_Report.Maximized = false;
+RUBI_Report.Filename = 'C:\Users\mrcat\Documents\Uni\Rubi\generated\gen_info\Report_RUBi_General_Info_{{CASE}}.csv';
+RUBI_Report.Precision = 16;
+RUBI_Report.Add = {RUBI.ElapsedDays, RUBI.ElapsedSecs, RUBI.Earth.Altitude, RUBI.Earth.ECC, RUBI.Propagator_ForceModel.Acceleration, RUBI.EarthMJ2000Eq.VMAG};
+RUBI_Report.WriteHeaders = true;
+RUBI_Report.LeftJustify = On;
+RUBI_Report.ZeroFill = On;
+RUBI_Report.FixedWidth = false;
+RUBI_Report.Delimiter = ',';
+RUBI_Report.ColumnWidth = 23;
+RUBI_Report.WriteReport = true;
+RUBI_Report.AppendToExistingFile = false;
+
+Create EphemerisFile Ephermerides;
+Ephermerides.UpperLeft = [ 0 0 ];
+Ephermerides.Size = [ 0 0 ];
+Ephermerides.RelativeZOrder = 0;
+Ephermerides.Maximized = false;
+Ephermerides.Spacecraft = RUBI;
+Ephermerides.Filename = 'C:\Users\mrcat\Documents\Uni\Rubi\generated\ephemerides\EphermeridesRUBi-sim_{{CASE}}.oem';
+Ephermerides.FileFormat = CCSDS-OEM;
+Ephermerides.EpochFormat = UTCGregorian;
+Ephermerides.InitialEpoch = InitialSpacecraftEpoch;
+Ephermerides.FinalEpoch = FinalSpacecraftEpoch;
+Ephermerides.StepSize = 60;
+Ephermerides.Interpolator = Lagrange;
+Ephermerides.InterpolationOrder = 7;
+Ephermerides.CoordinateSystem = EarthMJ2000Eq;
+Ephermerides.OutputFormat = LittleEndian;
+Ephermerides.IncludeCovariance = None;
+Ephermerides.WriteEphemeris = true;
+
+Create XYPlot AltitudeVMag;
+AltitudeVMag.SolverIterations = Current;
+AltitudeVMag.UpperLeft = [ 0.1747058823529412 0.1046770601336303 ];
+AltitudeVMag.Size = [ 0.8 0.8496659242761693 ];
+AltitudeVMag.RelativeZOrder = 68;
+AltitudeVMag.Maximized = false;
+AltitudeVMag.XVariable = RUBI.Earth.Altitude;
+AltitudeVMag.YVariables = {RUBI.EarthMJ2000Eq.VMAG};
+AltitudeVMag.ShowGrid = true;
+AltitudeVMag.ShowPlot = true;
+
+Create XYPlot TimeAltitude;
+TimeAltitude.SolverIterations = Current;
+TimeAltitude.UpperLeft = [ 0.01058823529411765 0.4510022271714922 ];
+TimeAltitude.Size = [ 0.5 0.4498886414253898 ];
+TimeAltitude.RelativeZOrder = 44;
+TimeAltitude.Maximized = false;
+TimeAltitude.XVariable = RUBI.A1ModJulian;
+TimeAltitude.YVariables = {RUBI.Earth.Altitude};
+TimeAltitude.ShowGrid = true;
+TimeAltitude.ShowPlot = true;
+
+
+%----------------------------------------
+%---------- User Objects
+%----------------------------------------
+
+Create OpenFramesView OrbitView_View;
+OrbitView_View.ViewFrame = CoordinateSystem;
+OrbitView_View.ViewTrajectory = Off;
+OrbitView_View.InertialFrame = Off;
+OrbitView_View.SetDefaultLocation = On;
+OrbitView_View.DefaultEye = [ 30000 0 0 ];
+OrbitView_View.DefaultCenter = [ 0 0 0 ];
+OrbitView_View.DefaultUp = [ 0 0 1 ];
+OrbitView_View.SetCurrentLocation = On;
+OrbitView_View.CurrentEye = [ 20270.31670200794 15030.15499787449 16223.70800834899 ];
+OrbitView_View.CurrentCenter = [ 0 -9.094947017729282e-12 1.818989403545856e-12 ];
+OrbitView_View.CurrentUp = [ 0.3341797400929696 0.4457162025937111 -0.8304582879692617 ];
+OrbitView_View.FOVy = 45;
+
+Create OpenFramesView Sapphire_View;
+Sapphire_View.ViewFrame = Sapphire;
+Sapphire_View.ViewTrajectory = Off;
+Sapphire_View.InertialFrame = Off;
+Sapphire_View.LookAtFrame = Earth;
+Sapphire_View.ShortestAngle = Off;
+Sapphire_View.SetDefaultLocation = Off;
+Sapphire_View.SetCurrentLocation = On;
+Sapphire_View.CurrentEye = [ 0 -10706.43883557418 0 ];
+Sapphire_View.CurrentCenter = [ 0 0 0 ];
+Sapphire_View.CurrentUp = [ 0 0 1 ];
+Sapphire_View.FOVy = 45;
+
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+
+
+BeginMissionSequence;
+While RUBI.Earth.Altitude >= 150
+   Propagate Propagator(RUBI);
+EndWhile;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
