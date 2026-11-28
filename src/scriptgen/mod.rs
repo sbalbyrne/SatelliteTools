@@ -6,7 +6,7 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
 
     // Put the GMAT template in template.script.
     let template = include_str!("template.script");
-    fs::create_dir_all("../generated")?;
+    fs::create_dir_all("generated")?;
 
     let earth_radius_km = 6378.1363;
     let mut case = 1;
@@ -24,7 +24,7 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
                     .replace("{{INC}}", &format!("{inc:.1}"))
                     .replace("{{CASE}}", &case_id);
 
-                let filename = format!("../generated/case_{case_id}.script");
+                let filename = format!("generated/case_{case_id}.script");
                 fs::write(&filename, script)?;
 
                 debug!(
