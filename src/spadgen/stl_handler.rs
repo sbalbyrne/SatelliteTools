@@ -2,10 +2,10 @@ use std::fs;
 use std::fs::File;
 use std::io::BufReader;
 use glam::DVec3;
-use tracing::{debug, info};
+use tracing::{debug};
 
 #[derive(Debug,Clone,Copy)]
-struct Triangle {
+pub struct Triangle {
     v0: DVec3,
     v1: DVec3,
     v2: DVec3,
@@ -21,15 +21,16 @@ struct Material {
     // Drag accommodation coeff.
     sigma_n: f32,
     sigma_t: f32,
+    density: f32,
 }
 
-pub fn read_stl() -> std::io::Result<()> {
-    fs::create_dir_all("stl")?;
+pub fn read_stl(target_stl: &str) -> Vec<Triangle> {
+    fs::create_dir_all("stl").err();
 
-    let stl_directory = super::super::utils::currentDir() + "/stl";
+    let stl_directory = super::super::utils::current_dir() + "/stl";
 
-    let mut stl_file = BufReader::new(File::open(stl_directory+"/input.stl")?);
-    let stl = stl_io::read_stl(&mut stl_file)?;
+    let mut stl_file = BufReader::new(File::open(stl_directory+"/"+target_stl).expect(&format!("Failed to load {}",target_stl)));
+    let stl = stl_io::read_stl(&mut stl_file).unwrap();
 
     let mut mesh = Vec::with_capacity(stl.faces.len());
     let mut max_radius_sq: f64 = 0.0;
@@ -48,10 +49,12 @@ pub fn read_stl() -> std::io::Result<()> {
         }
     }
 
-    for mesh_tri in mesh {
-        debug!("Mesh {:?}", mesh_tri);
-    }
+    debug!("Total Tri's: {}", mesh.len());
 
+    let x= mesh.iter();
+    x.for_each(|triangle| {
+        debug!("Mesh Tri: {:?}", triangle);
+    });
 
-    Ok(())
+    mesh
 }
