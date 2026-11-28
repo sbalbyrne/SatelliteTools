@@ -1,3 +1,3 @@
-pub(crate) fn generateSRPSPAD() {
+pub fn generate_srp_spad() {
     
 }
