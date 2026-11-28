@@ -1,5 +1,5 @@
 use tracing::{debug, info};
-use std::{env, fs};
+use std::{fs};
 
 pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> std::io::Result<()> {
     info!("Initialized ingestor");
@@ -7,7 +7,7 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
     // Put the GMAT template in template.script.
     let template = include_str!("template.script");
     fs::create_dir_all("generated")?;
-    let generated_directory = super::utils::currentDir() + "/generated";
+    let generated_directory = super::utils::current_dir() + "/generated";
 
     debug!("Generated directory: {}", generated_directory);
 
