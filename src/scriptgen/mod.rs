@@ -7,7 +7,7 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
     // Put the GMAT template in template.script.
     let template = include_str!("template.script");
     fs::create_dir_all("generated")?;
-    let gendir = env::current_dir()?.to_str().unwrap().to_owned() + "/generated";
+    let gendir = env::current_dir()?.to_str().unwrap().to_owned().replace("\\","/") + "/generated";
 
     debug!("Generated directory: {}", gendir);
 
