@@ -2,6 +2,7 @@ use std::fs;
 use std::fs::File;
 use std::io::BufReader;
 use glam::DVec3;
+use tracing::{debug, info};
 
 #[derive(Debug,Clone,Copy)]
 struct Triangle {
@@ -45,6 +46,10 @@ pub fn read_stl() -> std::io::Result<()> {
             }
             mesh.push(Triangle { v0, v1, v2, normal });
         }
+    }
+
+    for mesh_tri in mesh {
+        debug!("Mesh {:?}", mesh_tri);
     }
 
 
