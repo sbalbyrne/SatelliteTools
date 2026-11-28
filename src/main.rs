@@ -4,6 +4,7 @@ mod spadgen;
 use tracing::{error, info, Level};
 use tracing_subscriber::FmtSubscriber;
 use inquire::Select;
+use crate::spadgen::generate_spads;
 
 fn main() {
     let subscriber = FmtSubscriber::builder()
@@ -30,7 +31,8 @@ fn main() {
                 info!("Generated template.");
             }
             if choice == "Generate SPAD Files" {
-                info!("Feature not yet implemented.");
+                info!("Feature WIP");
+                generate_spads();
             }
         }
         Err(_) => error!("There was an error in selecting an option."),
