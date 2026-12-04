@@ -1,0 +1,33 @@
+Version            : 4.22
+System             : {{SYSTEM_NAME}}
+Analysis Type      : {{ANALYSIS_TYPE}} % Permitted: Area, SolarRadiationPressure, AerodynamicDrag
+Reemission         : false
+Reemission Pct     : 63%
+Reflections        : 1
+Pixel Size         : 0.1
+Spacecraft Size    : {{SYSTEM_SIZE}}
+Pressure           : {{PRESSURE}} % 4.560000e-06 for SRP and 1.000000e+00 for Aero and Area
+Center of Mass     :  {{COM_TUPLE}} % COM Tuple
+Current time       : {{CURRENT_TIME}}
+
+Motion    : 1
+  Name    : Azimuth
+  Method  : Step
+  Minimum : {{AZI_MIN}}
+  Maximum : {{AZI_MAX}}
+  Step    : {{AZI_STEP}}
+Motion    : 2
+  Name    : Elevation
+  Method  : Step
+  Minimum : {{ELV_MIN}}
+  Maximum : {{ELV_MAX}}
+  Step    : {{ELV_STEP}}
+: END
+
+Record count       : {{DATAROWS}}
+
+ AzimuthElevatio  Force(X)  Force(Y)  Force(Z)  Force(T)   Torque(X)   Torque(Y)   Torque(Z) Torque(T)    CP to CG
+ degrees degrees       m^2       m^2       m^2       m^2         m^3         m^3         m^3       m^3           m
+ ------- ------- --------- --------- --------- --------- ----------- ----------- ----------- --------- -----------
+ {{DATA}}
+ ------- ------- --------- --------- --------- --------- ----------- ----------- ----------- --------- -----------
