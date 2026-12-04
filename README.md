@@ -10,3 +10,10 @@ for better propagation (considering the satellite in question).
 - [ ] Implement Raycast and Raytrace functions
     - [ ] For Solar Radiation Pressure
     - [ ] For Atmospheric Drag
+
+## Literature used
+The theory behind this is relatively easy to understand on a surface level to just implement this.
+- AAS 20-481
+- NASA CR-193394
+- LMSC-448514
+- NASA SP-8058
