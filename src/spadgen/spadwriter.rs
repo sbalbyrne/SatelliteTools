@@ -1,8 +1,17 @@
+//! Used to write the SRP and Atmospheric Drag files read by GMAT
+//!
+//! WIP
+
 use crate::utils;
 use std::fs;
 use tracing::{debug, info};
 use utils::current_dir;
 
+/// Entrypoint for the GMAT formatted SPAD generator. Uses template.spo as a template.
+///
+/// Input: TODO: INPUT
+///
+/// Output: Result
 pub fn write_spad(system_name: String, analysis_type: String) -> std::io::Result<()> {
     info!("Initialized ingestor");
 

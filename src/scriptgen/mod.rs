@@ -1,23 +1,37 @@
+//! Generates GMAT Scripts with input parameters
+
 use tracing::{debug, info};
 use std::{fs};
+use crate::utils::current_dir;
 
+/// Entrypoint for the script generator. Uses template.script as a template.
+/// 
+/// Input: Altitudes, Eccentricities, Inclinations
+///
+/// Output: Result
 pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> std::io::Result<()> {
     info!("Initialized ingestor");
 
-    // Put the GMAT template in template.script.
+    // The GMAT template is in template.script.
     let template = include_str!("template.script");
+    // Create/fail the path to generated
     fs::create_dir_all("generated")?;
-    let generated_directory = super::utils::current_dir() + "/generated";
+    // Get the directory called generated.
+    let generated_directory = current_dir() + "/generated";
 
     debug!("Generated directory: {}", generated_directory);
 
+    // Earth radius
     let earth_radius_km = 6378.1363;
+    // Case intializer
     let mut case = 1;
 
+    
+    //TODO: See if this horror can be fixed.
     for alt in altitudes {
         for ecc in eccentricities {
             for inc in inclinations {
-                // Assuming all orbits are circular.
+                // Assuming all orbits are ecc>0.
                 let sma = (earth_radius_km + alt) / (1.0 - ecc);
 
                 let case_id = format!("{case:03}");
@@ -43,7 +57,13 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
     Ok(())
 }
 
-pub fn cycler(t_alt: &[f32], t_ecc: &[f32], t_inc: &[f32]) {
+
+/// A LaTeX writer for the iterator.
+/// Result can be copy-pasted into Word or TeX files.
+/// 
+/// Input: Altitudes, Eccentricities, Inclinations
+/// Output: print to standard out. else: null.
+pub fn latex_writer(t_alt: &[f32], t_ecc: &[f32], t_inc: &[f32]) {
     let mut x = 1;
 
     for alt in t_alt {
