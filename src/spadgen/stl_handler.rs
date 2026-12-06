@@ -39,7 +39,7 @@ struct Material {
 pub fn read_stl(target_stl: &str) -> Vec<Triangle> {
     fs::create_dir_all("stl").err();
 
-    let stl_directory = super::super::utils::current_dir() + "/stl";
+    let stl_directory = super::super::shortutil::current_dir() + "/stl";
 
     let mut stl_file = BufReader::new(File::open(stl_directory+"/"+target_stl).expect(&format!("Failed to load {}",target_stl)));
     let stl = stl_io::read_stl(&mut stl_file).unwrap();

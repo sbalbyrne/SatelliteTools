@@ -2,7 +2,7 @@
 
 use tracing::{debug, info};
 use std::{fs};
-use crate::utils::current_dir;
+use crate::shortutil::current_dir;
 
 /// Entrypoint for the script generator. Uses template.script as a template.
 /// 

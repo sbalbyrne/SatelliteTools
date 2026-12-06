@@ -3,7 +3,7 @@
 //! This is where the main function is and all functions connect to.
 mod scriptgen;
 mod spadgen;
-mod utils;
+mod shortutil;
 
 use std::any::Any;
 use tracing::{error, info, Level};

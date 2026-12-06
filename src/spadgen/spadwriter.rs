@@ -2,10 +2,10 @@
 //!
 //! WIP
 
-use crate::utils;
+use crate::shortutil;
 use std::fs;
 use tracing::{debug, info};
-use utils::current_dir;
+use shortutil::current_dir;
 
 /// Entrypoint for the GMAT formatted SPAD generator. Uses template.spo as a template.
 ///
