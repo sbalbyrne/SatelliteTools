@@ -6,9 +6,15 @@ mod shortutil;
 
 use std::error::Error;
 use std::fmt;
-use tracing::{debug, error, info, warn, Level};
+use std::thread::sleep;
+use std::time::Duration;
+use indicatif::{ProgressIterator, ProgressStyle};
+use tracing::{info, Level};
 use tracing_subscriber::FmtSubscriber;
 use inquire::{Select, Text};
+use tracing_indicatif::IndicatifLayer;
+use tracing_subscriber::layer::SubscriberExt;
+use tracing_subscriber::util::SubscriberInitExt;
 
 /// This is the main entry point to the entire program.
 /// 
@@ -19,7 +25,13 @@ fn main() -> CommandResult {
         .with_max_level(Level::TRACE)
         .finish();
     // Makes the subscriber default for tracing lib.
-    tracing::subscriber::set_global_default(subscriber).expect("Setting default subscriber failed");
+    let indicatif_layer = IndicatifLayer::new();
+
+    tracing_subscriber::registry()
+        .with(tracing_subscriber::fmt::layer().with_writer(indicatif_layer.get_stderr_writer()))
+        .with(indicatif_layer)
+        .init();
+    //tracing::subscriber::set_global_default(subscriber).expect("Setting default subscriber failed");
     info!("Subscriber created");
     
     // List of options
@@ -62,10 +74,9 @@ impl fmt::Display for Command {
 }
 
 fn test_command() -> CommandResult {
-    info!("test command");
-    debug!("test command");
-    error!("test command");
-    warn!("test command");
+    let numbers = Text::new("Numbers:").prompt()?;
+    let stv = numbers.split(",").collect::<Vec<&str>>();
+    let _: Vec<_> = stv.iter().progress_with_style(ProgressStyle::default_bar()).map(|x| sleep(Duration::new(x.parse().unwrap(), 0))).collect();
     Ok(())
 }
 
