@@ -4,8 +4,7 @@
 mod scriptgen;
 mod shortutil;
 
-use std::any::Any;
-use tracing::{error, info, Level};
+use tracing::{info, Level};
 use tracing_subscriber::FmtSubscriber;
 use inquire::Select;
 
