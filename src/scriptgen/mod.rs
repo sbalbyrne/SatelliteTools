@@ -2,6 +2,8 @@
 
 use tracing::{debug, info};
 use std::{fs};
+use inquire::{Confirm, Text};
+use crate::commands::CommandResult;
 use crate::shortutil::current_dir;
 
 /// Entrypoint for the script generator. Uses template.script as a template.
@@ -9,8 +11,11 @@ use crate::shortutil::current_dir;
 /// Input: Altitudes, Eccentricities, Inclinations
 ///
 /// Output: Result
-pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> std::io::Result<()> {
+pub fn init() -> CommandResult {
     info!("Initialized ingestor");
+    let altitudes: Vec<f32> = Text::new("What are the desired altitudes?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 400,450,500").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
+    let eccentricities: Vec<f32> = Text::new("What are the desired eccentricities?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 0.00001,0.0001,0.001").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
+    let inclinations: Vec<f32> = Text::new("What are the desired inclinations?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 85,90,95").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
 
     // The GMAT template is in template.script.
     let template = include_str!("template.script");
@@ -28,9 +33,9 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
 
     
     //TODO: See if this horror can be fixed.
-    for alt in altitudes {
-        for ecc in eccentricities {
-            for inc in inclinations {
+    for alt in altitudes.clone() {
+        for ecc in eccentricities.clone() {
+            for inc in inclinations.clone() {
                 // Assuming all orbits are ecc>0.
                 let sma = (earth_radius_km + alt) / (1.0 - ecc);
 
@@ -40,7 +45,7 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
                     .replace("{{ECC}}", &format!("{ecc:.10}"))
                     .replace("{{INC}}", &format!("{inc:.1}"))
                     .replace("{{CASE}}", &case_id)
-                    .replace("{{GENDIR}}",&generated_directory);
+                    .replace("{{GENDIR}}", &generated_directory);
 
                 let filename = format!("generated/case_{case_id}.script");
                 fs::write(&filename, script)?;
@@ -54,6 +59,10 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
         }
     }
 
+    if Confirm::new("LaTeX template needed?").prompt()? {
+        latex_writer(altitudes,eccentricities,inclinations);
+    }
+
     Ok(())
 }
 
@@ -63,12 +72,12 @@ pub fn init(altitudes: &[f32], eccentricities: &[f32], inclinations: &[f32]) -> 
 /// 
 /// Input: Altitudes, Eccentricities, Inclinations
 /// Output: print to standard out. else: null.
-pub fn latex_writer(t_alt: &[f32], t_ecc: &[f32], t_inc: &[f32]) {
+pub fn latex_writer(t_alt: Vec<f32>, t_ecc: Vec<f32>, t_inc: Vec<f32>) {
     let mut x = 1;
 
-    for alt in t_alt {
-        for ecc in t_ecc {
-            for inc in t_inc {
+    for alt in t_alt.clone() {
+        for ecc in t_ecc.clone() {
+            for inc in t_inc.clone() {
                 print!("\\text{{X {}}} & \\text{{Alt {} km}} & \\text{{Ecc {}}} & \\text{{Inc {} degs}} \\\\ ", x, alt, ecc, inc);
                 x += 1;
             }
