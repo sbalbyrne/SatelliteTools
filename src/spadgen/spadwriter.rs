@@ -4,7 +4,8 @@
 
 use crate::shortutil;
 use std::fs;
-use tracing::{debug, info};
+use inquire::CustomType;
+use tracing::{debug, error, info, warn};
 use shortutil::current_dir;
 use crate::commands::CommandResult;
 
@@ -34,8 +35,44 @@ pub fn write_spad(system_name: String, analysis_type: String) -> std::io::Result
     Ok(())
 }
 
-pub(crate) fn test_spad() -> CommandResult {
+pub fn test_spad() -> CommandResult {
     info!("Testing spad");
     write_spad("Test Name".parse()?, "Aero".parse()?).expect("Unable to write SPAD");
     Ok(())
+}
+
+
+pub(crate) fn azi_min_max_step() -> (i16, i16, i16) {
+    let min = CustomType::<i16>::new("What is the minimum desired azimuth?").prompt().unwrap();
+    let max = CustomType::<i16>::new("What is the maximum desired azimuth?").prompt().unwrap();
+    let step = CustomType::<i16>::new("What should the step be?").prompt().unwrap();
+    div_check(min,max,step,false)
+}
+
+fn elev_min_max_step() -> (i16,i16,i16) {
+    let min = CustomType::<i16>::new("What is the minimum desired elevation?").prompt().unwrap();
+    let max = CustomType::<i16>::new("What is the maximum desired elevation?").prompt().unwrap();
+    let step = CustomType::<i16>::new("What should the step be?").prompt().unwrap();
+
+    div_check(min,max,step,true)
+
+}
+
+fn div_check(min: i16, max: i16, step: i16, elev: bool) -> (i16,i16,i16) {
+    if min>max {
+        error!("Invalid input detected: Min is greater than Max");
+        warn!("Suggesting you quit");
+        return (-2i16,2i16,1i16)
+    }
+    if (min.abs()+max) % step == 0 {
+        (min,max,step)
+    } else {
+        warn!("Invalid min/max step, does not divide cleanly.");
+        info!("Setting default: (-180,180,5)");
+        if elev {
+            (-90,90,5)
+        } else {
+            (-180,180,5)
+        }
+    }
 }

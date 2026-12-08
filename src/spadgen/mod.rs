@@ -1,5 +1,5 @@
 use inquire::{Select, Text};
-use stl_io::write_stl;
+use tracing::info;
 use crate::commands::{Command, CommandResult};
 
 mod spadwriter;
@@ -18,6 +18,19 @@ pub(crate) fn init() -> CommandResult {
 
 fn trigger_read_stl() -> CommandResult {
     stl_handler::read_stl(&Text::new("What STL file are you trying to read?").with_help_message("Named stl file in stl folder").with_placeholder("file.stl").prompt()?);
+    Ok(())
+}
+
+pub fn azi_elev_iter() -> CommandResult {
+    let azi_parameters = spadwriter::azi_min_max_step();
+    //let elev_parameters = elev_min_max_step();
+
+    let test = ((azi_parameters.0)..(azi_parameters.1 + 1)).filter(|i| i % azi_parameters.2 == 0).collect::<Vec<_>>();
+
+    for i in test {
+        info!("{}", i);
+    }
+
     Ok(())
 }
 
