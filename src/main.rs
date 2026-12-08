@@ -4,6 +4,7 @@
 mod scriptgen;
 mod shortutil;
 mod commands;
+mod spadgen;
 
 use commands::{Command, CommandResult};
 use tracing::{info, warn};
