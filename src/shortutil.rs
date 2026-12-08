@@ -7,5 +7,5 @@ use std::env;
 /// 
 /// Why you may ask? I don't know? I prefer slashes I suppose. *kicks a can*
 pub fn current_dir() -> String {
-    return env::current_dir().unwrap().to_str().unwrap().replace("\\","/");
+    env::current_dir().unwrap().to_str().unwrap().replace("\\","/")
 }
