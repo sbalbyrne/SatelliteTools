@@ -3,14 +3,10 @@
 //! This is where the main function is and all functions connect to.
 mod scriptgen;
 mod shortutil;
+mod commands;
 
-use std::error::Error;
-use std::fmt;
-use std::thread::sleep;
-use std::time::Duration;
-use indicatif::{ProgressIterator, ProgressStyle};
-use tracing::{info, Level};
-use tracing_subscriber::FmtSubscriber;
+use commands::{Command, CommandResult};
+use tracing::{info, warn};
 use inquire::{Select, Text};
 use tracing_indicatif::IndicatifLayer;
 use tracing_subscriber::layer::SubscriberExt;
@@ -21,9 +17,9 @@ use tracing_subscriber::util::SubscriberInitExt;
 /// Asks for inputs, while guiding the user through all the potential choices.
 fn main() -> CommandResult {
     // Creates a subscriber
-    let subscriber = FmtSubscriber::builder()
-        .with_max_level(Level::TRACE)
-        .finish();
+    //let subscriber = FmtSubscriber::builder()
+    //    .with_max_level(Level::TRACE)
+    //    .finish();
     // Makes the subscriber default for tracing lib.
     let indicatif_layer = IndicatifLayer::new();
 
@@ -35,9 +31,10 @@ fn main() -> CommandResult {
     info!("Subscriber created");
     
     // List of options
-    let options_list = vec![
-        Command::new("Test Command", test_command),
-        Command::new("Test Input", test_input),
+    let options_list: Vec<Command> = vec![
+        Command::new("GMAT Script Generator", scriptgen::init),
+        Command::new("Process Command Test", processing_str_to_f32),
+        Command::new("Null Command Test", null_command),
     ];
     
     // Asks for user to select through list of choices
@@ -46,42 +43,17 @@ fn main() -> CommandResult {
     Ok(())
 }
 
-type CommandResult = Result<(), Box<dyn Error>>;
-
-#[derive(Debug)]
-struct Command {
-    name: String,
-    action: fn() -> CommandResult,
-}
-
-impl Command {
-    fn new(name: &str, action: fn() -> CommandResult) -> Self {
-        Self {
-            name: name.to_string(),
-            action,
-        }
-    }
-
-    fn execute(&self) -> CommandResult {
-        (self.action)()
-    }
-}
-
-impl fmt::Display for Command {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f,"{}",self.name)
-    }
-}
-
-fn test_command() -> CommandResult {
-    let numbers = Text::new("Numbers:").prompt()?;
-    let stv = numbers.split(",").collect::<Vec<&str>>();
-    let _: Vec<_> = stv.iter().progress_with_style(ProgressStyle::default_bar()).map(|x| sleep(Duration::new(x.parse().unwrap(), 0))).collect();
+fn null_command() -> CommandResult {
+    warn!("This command is currently broken!");
     Ok(())
 }
 
-fn test_input() -> CommandResult {
-    let number = Text::new("1").prompt()?;
-    info!("test input with number {}", number);
+fn processing_str_to_f32() -> CommandResult {
+    let query = Text::new("Input comma separated values: ").prompt()?;
+    let nums: Vec<f32> = query.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
+
+    let nums_convert: Vec<f32> = Text::new("test").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
+    info!("Number of values: {}", nums.len());
+    nums.iter().for_each(|x| info!("Values: {}", x));
     Ok(())
 }
