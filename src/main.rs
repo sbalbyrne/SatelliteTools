@@ -50,11 +50,8 @@ fn null_command() -> CommandResult {
 }
 
 fn processing_str_to_f32() -> CommandResult {
-    let query = Text::new("Input comma separated values: ").prompt()?;
-    let nums: Vec<f32> = query.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
-
     let nums_convert: Vec<f32> = Text::new("test").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
-    info!("Number of values: {}", nums.len());
-    nums.iter().for_each(|x| info!("Values: {}", x));
+    info!("Number of values: {}", nums_convert.len());
+    nums_convert.iter().for_each(|x| info!("Values: {}", x));
     Ok(())
 }
