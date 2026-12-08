@@ -1,14 +1,16 @@
-Version            : 4.22
+Version            : 4.21
 System             : {{SYSTEM_NAME}}
-Analysis Type      : {{ANALYSIS_TYPE}} % Permitted: Area, SolarRadiationPressure, AerodynamicDrag
-Reemission         : false
-Reemission Pct     : 63%
-Reflections        : 1
+Analysis Type      : Area
 Pixel Size         : 0.1
 Spacecraft Size    : {{SYSTEM_SIZE}}
 Pressure           : {{PRESSURE}} % 4.560000e-06 for SRP and 1.000000e+00 for Aero and Area
 Center of Mass     :  {{COM_TUPLE}} % COM Tuple
 Current time       : {{CURRENT_TIME}}
+
+% Other info:
+% Permitted: Area, SolarRadiationPressure, AerodynamicDrag
+% GMAT only Accepts area
+% Reflections: {{REFLECTIONS}}
 
 Motion    : 1
   Name    : Azimuth
@@ -24,10 +26,14 @@ Motion    : 2
   Step    : {{ELV_STEP}}
 : END
 
+% Advised to use:
+% Azi: (-180,180), Step 5
+% Elev: (-90,90), Step 5
+
 Record count       : {{DATAROWS}}
 
- AzimuthElevatio  Force(X)  Force(Y)  Force(Z)  Force(T)   Torque(X)   Torque(Y)   Torque(Z) Torque(T)    CP to CG
- degrees degrees       m^2       m^2       m^2       m^2         m^3         m^3         m^3       m^3           m
- ------- ------- --------- --------- --------- --------- ----------- ----------- ----------- --------- -----------
+ AzimuthElevatio  Force(X)  Force(Y)  Force(Z)
+ degrees degrees       m^2       m^2       m^2
+ ------- ------- --------- --------- --------- ---------
  {{DATA}}
- ------- ------- --------- --------- --------- --------- ----------- ----------- ----------- --------- -----------
+ ------- ------- --------- --------- --------- ---------
