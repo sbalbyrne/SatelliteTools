@@ -10,6 +10,13 @@ for better propagation (considering the satellite in question).
 - [ ] Implement Raycast and Raytrace functions
     - [ ] For Solar Radiation Pressure
     - [ ] For Atmospheric Drag
+- [ ] Modify to use REPL-style system
+
+## Required Software
+- GMAT
+  - Required for running GMAT scripts
+- Make (Makefile)
+  - Optionally required for automating GMAT script execution
 
 ## Literature used
 The theory behind this is relatively easy to understand on a surface level to just implement this.
