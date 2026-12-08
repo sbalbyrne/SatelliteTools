@@ -59,7 +59,7 @@ pub fn init() -> CommandResult {
         }
     }
 
-    if Confirm::new("LaTeX template needed?").prompt()? {
+    if Confirm::new("LaTeX template needed?").with_help_message("y/n").prompt()? {
         latex_writer(altitudes,eccentricities,inclinations);
     }
 
