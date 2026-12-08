@@ -63,13 +63,14 @@ pub fn read_stl(target_stl: &str) -> Vec<Triangle> {
     }
     
     //TODO: Remove test functions
-    /// Test functions are not needed
-    debug!("Total Tri's: {}", mesh.len());
-    /// Nor here
+    //Test function here
     let x= mesh.iter();
     x.for_each(|triangle| {
         debug!("Mesh Tri: {:?}", triangle);
     });
+
+    //Nor here
+    debug!("Total Tri's: {}", mesh.clone().len());
 
     mesh
 }
