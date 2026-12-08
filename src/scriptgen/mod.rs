@@ -87,12 +87,15 @@ pub fn latex_writer(t_alt: Vec<f32>, t_ecc: Vec<f32>, t_inc: Vec<f32>) {
     println!(" ");
 }
 
+/// A Makefile writer
+///
+/// Part of the CommandResult system
 pub(crate) fn makefile_writer() -> CommandResult {
     fs::create_dir_all("generated")?;
 
     let makefile = include_str!("Makefile");
     let filename = "generated/Makefile".to_string();
-    
+
     fs::write(&filename, makefile)?;
 
     Ok(())
