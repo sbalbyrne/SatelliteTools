@@ -1,4 +1,5 @@
 use inquire::{Select, Text};
+use stl_io::write_stl;
 use crate::commands::{Command, CommandResult};
 
 mod spadwriter;
@@ -7,6 +8,7 @@ mod stl_handler;
 pub(crate) fn init() -> CommandResult {
     let subcommands: Vec<Command> = vec![
       Command::new("Read STL", trigger_read_stl),
+      Command::new("Write STL", spadwriter::test_spad),
     ];
 
     let sub_query = Select::new("Select a type", subcommands).prompt()?;

@@ -6,6 +6,7 @@ use crate::shortutil;
 use std::fs;
 use tracing::{debug, info};
 use shortutil::current_dir;
+use crate::commands::CommandResult;
 
 /// Entrypoint for the GMAT formatted SPAD generator. Uses template.spo as a template.
 ///
@@ -30,5 +31,11 @@ pub fn write_spad(system_name: String, analysis_type: String) -> std::io::Result
     fs::write(&filename, script)?;
 
     debug!("Wrote {filename}");
+    Ok(())
+}
+
+pub(crate) fn test_spad() -> CommandResult {
+    info!("Testing spad");
+    write_spad("Test Name".parse()?, "Aero".parse()?).expect("Unable to write SPAD");
     Ok(())
 }
