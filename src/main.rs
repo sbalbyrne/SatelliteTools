@@ -32,7 +32,8 @@ fn main() -> CommandResult {
     
     // List of options
     let options_list: Vec<Command> = vec![
-        Command::new("GMAT Script Generator", scriptgen::init),
+        Command::new("Make Scripts for GMAT", scriptgen::init),
+        Command::new("Make Makefile for Scripts",scriptgen::makefile_writer),
         Command::new("Process Command Test", processing_str_to_f32),
         Command::new("Null Command Test", null_command),
     ];
