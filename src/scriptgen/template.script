@@ -21,7 +21,7 @@ RUBI.DryMass = 1.3;
 RUBI.Cd = 1.07;
 RUBI.Cr = 1.8;
 RUBI.DragArea = 9;
-RUBI.SRPArea = 1.5;
+RUBI.SRPArea = 5;
 RUBI.SPADDragScaleFactor = 1;
 RUBI.SPADSRPScaleFactor = 1;
 RUBI.AtmosDensityScaleFactor = 1;
@@ -341,7 +341,7 @@ Sapphire_View.FOVy = 45;
 
 
 BeginMissionSequence;
-While RUBI.Earth.Altitude >= 150
+While RUBI.Earth.Altitude >= 200
    Propagate Propagator(RUBI);
 EndWhile;
 
