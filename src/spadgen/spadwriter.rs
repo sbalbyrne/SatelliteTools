@@ -42,7 +42,7 @@ pub fn test_spad() -> CommandResult {
 }
 
 
-pub(crate) fn azi_min_max_step() -> (i16, i16, i16) {
+pub fn azi_min_max_step() -> (i16, i16, i16) {
     let min = CustomType::<i16>::new("What is the minimum desired azimuth?").prompt().unwrap();
     let max = CustomType::<i16>::new("What is the maximum desired azimuth?").prompt().unwrap();
     let step = CustomType::<i16>::new("What should the step be?").prompt().unwrap();
