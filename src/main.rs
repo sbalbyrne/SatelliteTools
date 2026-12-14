@@ -38,7 +38,6 @@ fn main() -> CommandResult {
         Command::new("SPAD Generation Options",spadgen::init),
         Command::new("Process Command Test", processing_str_to_f32),
         Command::new("Null Command Test", null_command),
-        Command::new("AziElev",spadgen::azi_elev_iter)
     ];
     
     // Asks for user to select through list of choices

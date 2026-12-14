@@ -9,6 +9,7 @@ pub fn init() -> CommandResult {
     let subcommands: Vec<Command> = vec![
       Command::new("Read STL", trigger_read_stl),
       Command::new("Write SPAD", spadwriter::test_spad),
+      Command::new("Azi Elev Test Function",azi_elev_iter),
     ];
 
     let sub_query = Select::new("Select a type", subcommands).prompt()?;
