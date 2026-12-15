@@ -13,9 +13,9 @@ use crate::shortutil::current_dir;
 /// Output: Result
 pub fn init() -> CommandResult {
     info!("Initialized ingestor");
-    let altitudes: Vec<f32> = Text::new("What are the desired altitudes?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 400,450,500").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
-    let eccentricities: Vec<f32> = Text::new("What are the desired eccentricities?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 0.00001,0.0001,0.001").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
-    let inclinations: Vec<f32> = Text::new("What are the desired inclinations?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 85,90,95").prompt()?.split(",").map(|x| x.parse::<f32>().unwrap()).collect();
+    let altitudes: Vec<f64> = Text::new("What are the desired altitudes?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 400,450,500").prompt()?.split(",").map(|x| x.parse::<f64>().unwrap()).collect();
+    let eccentricities: Vec<f64> = Text::new("What are the desired eccentricities?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 0.00001,0.0001,0.001").prompt()?.split(",").map(|x| x.parse::<f64>().unwrap()).collect();
+    let inclinations: Vec<f64> = Text::new("What are the desired inclinations?").with_placeholder("List with comma separated values no spaces").with_help_message("Example: 85,90,95").prompt()?.split(",").map(|x| x.parse::<f64>().unwrap()).collect();
 
     // The GMAT template is in template.script.
     let template = include_str!("template.script");
@@ -28,7 +28,7 @@ pub fn init() -> CommandResult {
 
     // Earth radius
     let earth_radius_km = 6378.1363;
-    // Case intializer
+    // Case initializer
     let mut case = 1;
 
     
@@ -41,9 +41,9 @@ pub fn init() -> CommandResult {
 
                 let case_id = format!("{case:03}");
                 let script = template
-                    .replace("{{SMA}}", &format!("{sma:.10}"))
-                    .replace("{{ECC}}", &format!("{ecc:.10}"))
-                    .replace("{{INC}}", &format!("{inc:.1}"))
+                    .replace("{{SMA}}", &format!("{sma:.6}").trim_end_matches("0").trim_end_matches("."))
+                    .replace("{{ECC}}", &format!("{ecc:.6}").trim_end_matches("0").trim_end_matches("."))
+                    .replace("{{INC}}", &format!("{inc:.1}").trim_end_matches("0").trim_end_matches("."))
                     .replace("{{CASE}}", &case_id)
                     .replace("{{GENDIR}}", &generated_directory);
 
@@ -72,7 +72,7 @@ pub fn init() -> CommandResult {
 /// 
 /// Input: Altitudes, Eccentricities, Inclinations
 /// Output: print to standard out. else: null.
-pub fn latex_writer(t_alt: Vec<f32>, t_ecc: Vec<f32>, t_inc: Vec<f32>) {
+pub fn latex_writer(t_alt: Vec<f64>, t_ecc: Vec<f64>, t_inc: Vec<f64>) {
     let mut x = 1;
 
     print!("\\begin{{matrix}}");
