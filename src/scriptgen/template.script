@@ -341,7 +341,7 @@ Sapphire_View.FOVy = 45;
 
 
 BeginMissionSequence;
-While RUBI.Earth.Altitude >= 200
+While RUBI.Earth.Altitude >= 175
    Propagate Propagator(RUBI);
 EndWhile;
 
