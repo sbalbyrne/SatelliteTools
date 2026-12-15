@@ -5,7 +5,9 @@
 use std::fs;
 use std::fs::File;
 use std::io::BufReader;
+use bvh::aabb::{Aabb, Bounded};
 use glam::DVec3;
+use nalgebra::{Point, Point3, Vector3};
 use tracing::{debug};
 
 /// Triangle struct
@@ -16,6 +18,7 @@ pub struct Triangle {
     v2: DVec3,
     normal: DVec3,
 }
+
 /// Holds material properties, as well as SRP and AeroDrag info
 /// 
 /// This could be implemented in a different way (using a .mtl file to describe material properties).
