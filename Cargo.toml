@@ -6,6 +6,7 @@ authors = ["Sebastiano Baldocchi Byrne"]
 
 [dependencies]
 chrono = "0.4"
+bvh = "0.13.0"
 nalgebra = "0.35.0"
 tracing = "0.1.44"
 indicatif = "0.18.6"
