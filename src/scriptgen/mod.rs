@@ -75,6 +75,7 @@ pub fn init() -> CommandResult {
 pub fn latex_writer(t_alt: Vec<f32>, t_ecc: Vec<f32>, t_inc: Vec<f32>) {
     let mut x = 1;
 
+    print!("\\begin{{matrix}}");
     for alt in t_alt.clone() {
         for ecc in t_ecc.clone() {
             for inc in t_inc.clone() {
@@ -83,6 +84,7 @@ pub fn latex_writer(t_alt: Vec<f32>, t_ecc: Vec<f32>, t_inc: Vec<f32>) {
             }
         }
     }
+    print!("\\end{{matrix}}");
 
     println!(" ");
 }
