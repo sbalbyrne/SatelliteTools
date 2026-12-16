@@ -9,6 +9,7 @@ use bvh::aabb::{Aabb, Bounded};
 use glam::DVec3;
 use nalgebra::{Point, Point3, Vector3};
 use tracing::{debug};
+use crate::shortutil;
 
 /// Triangle struct
 #[derive(Debug,Clone,Copy)]
@@ -42,16 +43,37 @@ struct Material {
 pub fn read_stl(target_stl: &str) -> Vec<Triangle> {
     fs::create_dir_all("stl").err();
 
-    let stl_directory = super::super::shortutil::current_dir() + "/stl";
+    let stl_directory = shortutil::current_dir() + "/stl";
 
     let mut stl_file = BufReader::new(File::open(stl_directory+"/"+target_stl).expect(&format!("Failed to load {}",target_stl)));
     let stl = stl_io::read_stl(&mut stl_file).unwrap();
 
     let mut mesh = Vec::with_capacity(stl.faces.len());
     let mut max_radius_sq: f64 = 0.0;
+
+    let other_stl = stl.vertices.clone();
+
+    debug!("Verts {:?}",other_stl);
+
+    let test_stl: Vec<[f32; 3]> = other_stl.into_iter().map(|v| v.0).collect();
+
+    let mut test_points = Vec::with_capacity(test_stl.len());
+
+    for x in test_stl {
+        test_points.push(Point3::from_slice(&x));
+    };
+
+    debug!("Test stl {:?}",test_points);
+
+    debug!("Faces {:?}",stl.faces.clone());
     
     // Monstrosity of triangles. There are probably better ways to handle this...
     for face in &stl.faces {
+        let test = face.vertices;
+        debug!("{:?}", face);
+
+        let a = Point3::new(test[0], test[1], test[2]);
+        debug!("{}",a);
         let v0 = DVec3::from_array(stl.vertices[face.vertices[0]].0.map(|x| x as f64));
         let v1 = DVec3::from_array(stl.vertices[face.vertices[1]].0.map(|x| x as f64));
         let v2 = DVec3::from_array(stl.vertices[face.vertices[2]].0.map(|x| x as f64));
